@@ -1,0 +1,10 @@
+.direnv/
+result
+result-*
+
+day*/input
+day*/puzzle.md
+
+.pls-tmp-*
+
+.DS_Store

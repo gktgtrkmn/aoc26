@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")" && pwd)"
+day="${1:-$(date +%-d)}"
+dir="$root/$(printf 'day%02d' "$day")"
+
+mkdir -p "$dir"
+touch "$dir/example"
+
+[[ -e "$dir/solve.pl" ]] || {
+  cp "$root/template.pl" "$dir/solve.pl"
+  chmod +x "$dir/solve.pl"
+}
+
+[[ -s "$dir/input" ]] || aoc download --year 2026 --day "$day" \
+  --input-file "$dir/input" --puzzle-file "$dir/puzzle.md" --overwrite
+
+echo "$dir"
