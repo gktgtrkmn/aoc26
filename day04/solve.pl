@@ -12,4 +12,4 @@ sub period ($s) {
 }
 
 say 'Part 1: ', sum0 map { period($_) } @lines;
-
+say 'Part 2: ', period( join( '', @lines ) );
